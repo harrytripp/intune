@@ -11,7 +11,9 @@ $registryOk = $true
 # Validate the keys
 foreach ($path in $registryCheck.Keys) {
     foreach ($name in $registryCheck[$path]) {
-        $value = Get-ItemProperty -Path $path -Name $name -ErrorAction SilentlyContinue | Select-Object -ExpandProperty $name
+        $value = Get-ItemProperty -Path $path -Name $name -ErrorAction SilentlyContinue |
+            Select-Object -ExpandProperty $name
+        
         if ($null -eq $value -or ($name -eq 'LockScreenImage' -and $value -ne $wallpaper) -or ($name -eq 'LockScreenImagePath' -and $value -ne $wallpaper) -or ($name -eq 'LockScreenImageUrl' -and $value -ne $wallpaper)) {
             $registryOk = $false
         }
@@ -19,7 +21,9 @@ foreach ($path in $registryCheck.Keys) {
 }
 
 if ((Test-Path $wallpaper) -and $registryOk) {
-    exit 0  # Installed correctly
+    Write-Output "Detected"
+    exit 0
 } else {
-    exit 1  # Needs reinstall/remediation
+    Write-Output "Not Detected"
+    exit 1
 }
